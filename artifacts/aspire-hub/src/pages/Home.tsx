@@ -5,6 +5,41 @@ import { ArrowRight, Star, BookOpen, Calculator, Target, Users, BookMarked } fro
 import heroPath from "@assets/aspire/hero.jpg";
 import { motion } from "framer-motion";
 
+const partners = [
+  {
+    name: "International Baccalaureate",
+    short: "IB",
+    tagline: "IB World School recognition",
+    color: "#003087",
+    bg: "#e8eef8",
+    imgSrc: "https://upload.wikimedia.org/wikipedia/en/thumb/7/74/International_Baccalaureate_Logo.svg/320px-International_Baccalaureate_Logo.svg.png",
+  },
+  {
+    name: "Kenya National Examinations Council",
+    short: "KNEC",
+    tagline: "KCPE & KCSE examination body",
+    color: "#006400",
+    bg: "#e8f5e9",
+    imgSrc: "https://www.knec.ac.ke/images/knec_logo.png",
+  },
+  {
+    name: "Cambridge International Education",
+    short: "CIE",
+    tagline: "Cambridge IGCSE & A-Level",
+    color: "#003865",
+    bg: "#e8eef6",
+    imgSrc: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Cambridge_Assessment_International_Education_logo.svg/320px-Cambridge_Assessment_International_Education_logo.svg.png",
+  },
+  {
+    name: "Pearson Edexcel International",
+    short: "EDX",
+    tagline: "International GCSE & A-Level",
+    color: "#0066cc",
+    bg: "#e8f0fc",
+    imgSrc: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Edexcel_Logo.svg/320px-Edexcel_Logo.svg.png",
+  },
+];
+
 export default function Home() {
   return (
     <div className="flex flex-col w-full">
@@ -202,6 +237,65 @@ export default function Home() {
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Curriculum Partners & Accreditations */}
+      <section className="py-16 bg-background border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
+            <span className="text-secondary font-bold tracking-widest uppercase text-xs mb-3 block">Accredited & Recognised</span>
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary">Curriculum Partners</h2>
+            <p className="text-muted-foreground mt-3 max-w-xl mx-auto text-sm">
+              Our programmes are aligned with globally recognised examination boards and accreditation bodies.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {partners.map((partner, idx) => (
+              <motion.div
+                key={partner.short}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="flex flex-col items-center gap-4 p-6 rounded-2xl bg-white border border-border/60 hover:border-primary/20 hover:shadow-md transition-all duration-300 group"
+              >
+                <div
+                  className="w-full h-16 flex items-center justify-center rounded-xl overflow-hidden"
+                  style={{ backgroundColor: partner.bg }}
+                >
+                  <img
+                    src={partner.imgSrc}
+                    alt={partner.name}
+                    className="max-h-12 max-w-[140px] w-auto object-contain"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.style.display = "none";
+                      const badge = target.nextElementSibling as HTMLElement | null;
+                      if (badge) badge.style.display = "flex";
+                    }}
+                  />
+                  <span
+                    className="hidden items-center justify-center w-12 h-12 rounded-full text-white text-sm font-bold"
+                    style={{ backgroundColor: partner.color, display: "none" }}
+                  >
+                    {partner.short}
+                  </span>
+                </div>
+                <div className="text-center">
+                  <p className="font-semibold text-sm text-foreground leading-snug">{partner.name}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{partner.tagline}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

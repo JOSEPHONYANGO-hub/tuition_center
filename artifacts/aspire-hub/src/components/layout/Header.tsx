@@ -1,12 +1,19 @@
 import { Link, useLocation } from "wouter";
 import { Phone, MapPin, Send, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logoPath from "@assets/aspire/logo.png";
 import { Button } from "@/components/ui/button";
 
 export function Header() {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { href: "/", label: "Home" },
@@ -17,7 +24,7 @@ export function Header() {
   ];
 
   return (
-    <header className="w-full flex flex-col z-50 sticky top-0 bg-white shadow-sm border-b border-border">
+    <header className={`w-full flex flex-col z-50 sticky top-0 bg-white border-b border-border transition-shadow duration-300 ${scrolled ? "shadow-lg" : "shadow-sm"}`}>
       {/* Top Utility Bar */}
       <div className="bg-primary text-primary-foreground py-2 px-4 md:px-8 text-xs font-medium flex flex-col sm:flex-row justify-between items-center gap-2">
         <div className="flex flex-col sm:flex-row items-center gap-4">
