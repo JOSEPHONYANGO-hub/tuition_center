@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "JWemhTlJYgMzuCx_xQ2QP"
+uri = "file://artifacts/aspire-hub/public/images/about-study.png"
+type = "image"
+title = "Students studying in bright library"
+
+[[generated]]
+id = "0U_zxOIeDrSH_uvptu11m"
+uri = "file://artifacts/aspire-hub/public/images/service-homeschool.png"
+type = "image"
+title = "Homeschooling student at desk"
+
+[[generated]]
+id = "LOzOBCdnLwKDGgL4ba8fh"
+uri = "file://artifacts/aspire-hub/public/images/service-tuition.png"
+type = "image"
+title = "Tutor helping student"
+
+[[generated]]
+id = "B0oPSk_GtVxi56gace9DV"
+uri = "file://artifacts/aspire-hub/public/images/service-exam.png"
+type = "image"
+title = "Exam preparation students"

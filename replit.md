@@ -1,36 +1,42 @@
-# [Project name]
+# Aspire Individual Learning Hub
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A multi-page informational website for Aspire Individual Learning Hub — a private homeschool and tuition centre in Nairobi, Kenya. Recreated from https://appeal-weaver.lovable.app/
 
 ## Run & Operate
 
+- `pnpm --filter @workspace/aspire-hub run dev` — run the frontend (port assigned by workflow)
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS + shadcn/ui
+- Routing: wouter
+- Animations: framer-motion
+- Fonts: Playfair Display (headings), Inter (body)
+- API: Express 5 (api-server artifact, currently unused by this site)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/aspire-hub/` — main React/Vite frontend
+- `artifacts/aspire-hub/src/pages/` — Home, About, Services, Admissions, Contact, not-found
+- `artifacts/aspire-hub/src/components/layout/` — Header, Footer, Layout
+- `artifacts/aspire-hub/src/index.css` — CSS variables and theme (maroon primary, gold accent, teal secondary)
+- `attached_assets/aspire/logo.png` — Aspire shield/crest logo
+- `attached_assets/aspire/hero.jpg` — Hero background image
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Static, no-backend site: all content is hardcoded in component files — no API calls needed.
+- Presentation-first architecture: no OpenAPI spec or codegen for this artifact.
+- Images imported via `@assets/...` alias pointing to `attached_assets/` directory.
+- Color palette: maroon `hsl(350 72% 30%)`, gold `hsl(40 70% 52%)`, teal `hsl(200 55% 38%)`, cream `hsl(40 40% 96%)`.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Five pages: Home (hero + services overview + about teaser), About (who we are, vision, mission, objectives, approach), Services (6 program cards), Admissions (4-step process, requirements, term dates, application form), Contact (info cards, map, contact form).
 
 ## User preferences
 
@@ -38,7 +44,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Google Fonts `@import url(...)` must be the very first line of `index.css` (before `@import "tailwindcss"`).
+- Images imported via `@assets/aspire/logo.png` alias, not relative paths.
 
 ## Pointers
 
